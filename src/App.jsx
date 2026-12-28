@@ -2,6 +2,42 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { evaluateCoffee } from './utils/brewEngine';
 
+const METHODS = {
+  v60: {
+    name: 'V60 Pour-Over',
+    short: 'V60',
+    ratio: '1:16',
+    tagline: 'Clean & Floral',
+    stages: (w, grind, temp) => [
+      `Grinding ${w}g (${grind})...`,
+      `Blooming grounds at ${temp}°C...`,
+      'Extracting into carafe...'
+    ]
+  },
+  espresso: {
+    name: 'Espresso',
+    short: 'Espresso',
+    ratio: '1:2',
+    tagline: 'Rich & Syrupy',
+    stages: (w, grind, temp) => [
+      `Grinding & tamping ${w}g (${grind})...`,
+      `Pre-infusing puck at ${temp}°C...`,
+      'Pulling 9-bar shot with crema...'
+    ]
+  },
+  'french-press': {
+    name: 'French Press',
+    short: 'French Press',
+    ratio: '1:15',
+    tagline: 'Full-Bodied',
+    stages: (w, grind, temp) => [
+      `Grinding ${w}g (${grind})...`,
+      `Steeping immersion at ${temp}°C...`,
+      'Pressing mesh plunger...'
+    ]
+  }
+};
+
 const BEANS = {
   ethiopia: {
     name: 'Ethiopia Yirgacheffe',
@@ -52,8 +88,9 @@ function loadHistory() {
 
 export default function App() {
   const [phase, setPhase] = useState('configure'); // 'configure' | 'brew' | 'summary'
-  const [brewStage, setBrewStage] = useState(0);    // 0: Grinding, 1: Blooming, 2: Pouring
+  const [brewStage, setBrewStage] = useState(0);    // 0: Prep/Grind, 1: Bloom/Steep, 2: Extract/Plunge
   const [config, setConfig] = useState({
+    method: 'v60',
     bean: 'ethiopia',
     roast: 'light',
     weight: 18,
@@ -67,6 +104,7 @@ export default function App() {
   const [onlyFavourites, setOnlyFavourites] = useState(false);
 
   const result = evaluateCoffee(config);
+  const activeMethod = METHODS[config.method] || METHODS.v60;
 
   useEffect(() => {
     try {
@@ -112,7 +150,7 @@ export default function App() {
   };
 
   const loadRecipe = (savedConfig) => {
-    setConfig({ ...savedConfig });
+    setConfig({ method: 'v60', ...savedConfig });
     setShowHistory(false);
     setPhase('configure');
   };
@@ -121,6 +159,7 @@ export default function App() {
   const visibleHistory = onlyFavourites ? history.filter((item) => item.favourite) : history;
   const activeGrind = GRINDS.find((g) => g.value === config.grind) || GRINDS[2];
   const tempPercent = ((config.waterTemp - 85) / (96 - 85)) * 100;
+  const stageLabels = activeMethod.stages(config.weight, config.grind, config.waterTemp);
 
   return (
     <div
@@ -204,6 +243,7 @@ export default function App() {
                 <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                   {visibleHistory.map((item) => {
                     const itemYield = item.extractionYield ?? (16 + (item.extraction / 100) * 8).toFixed(1);
+                    const itemMethod = METHODS[item.config.method || 'v60']?.short || 'V60';
                     return (
                       <div
                         key={item.id}
@@ -213,6 +253,9 @@ export default function App() {
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-semibold text-sm capitalize truncate">
                               {item.config.roast} {BEANS[item.config.bean]?.name}
+                            </span>
+                            <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-stone-700 text-stone-200">
+                              {itemMethod}
                             </span>
                             <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">
                               {itemYield}% Yield
@@ -264,6 +307,37 @@ export default function App() {
                   exit={{ opacity: 0 }}
                   className="space-y-5"
                 >
+                  {/* BREW METHOD STATION */}
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+                        Brew Method
+                      </span>
+                      <span className="text-xs text-stone-400">{activeMethod.tagline}</span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {Object.entries(METHODS).map(([key, m]) => {
+                        const selected = config.method === key;
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            onClick={() => setConfig({ ...config, method: key })}
+                            className={`py-2.5 px-3 rounded-2xl border text-left transition ${
+                              selected
+                                ? 'bg-amber-500/15 border-amber-400 text-amber-300 shadow'
+                                : 'bg-stone-950/60 border-stone-800 text-stone-300 hover:border-stone-700'
+                            }`}
+                          >
+                            <p className="text-xs font-bold leading-tight">{m.name}</p>
+                            <p className="text-[10px] text-stone-400 mt-0.5">Ratio {m.ratio}</p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   {/* STATION 1: COFFEE BAGS ON SHELF */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -370,7 +444,7 @@ export default function App() {
                         <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
                           3. Scale
                         </span>
-                        <span className="text-[10px] text-stone-400">1:16</span>
+                        <span className="text-[10px] text-stone-400">{activeMethod.ratio}</span>
                       </div>
 
                       <div className="flex flex-col items-center my-1">
@@ -464,7 +538,7 @@ export default function App() {
                 </motion.div>
               )}
 
-              {/* PHASE 2: POUR-OVER STAND ON WORKTOP */}
+              {/* PHASE 2: CUSTOM BREW VESSEL SVGS ON WORKTOP */}
               {phase === 'brew' && (
                 <motion.div
                   key="brew"
@@ -474,55 +548,187 @@ export default function App() {
                   className="text-center py-6 space-y-5"
                 >
                   <p className="text-amber-400 font-semibold tracking-wide uppercase text-sm">
-                    {brewStage === 0 && `Grinding ${config.weight}g (${config.grind})...`}
-                    {brewStage === 1 && `Blooming grounds at ${config.waterTemp}°C...`}
-                    {brewStage === 2 && 'Extracting into carafe...'}
+                    {stageLabels[brewStage]}
                   </p>
 
-                  {/* Animated Pour-Over Dripper + Carafe SVG */}
-                  <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
-                    {brewStage >= 1 && (
-                      <motion.rect
-                        x="68"
-                        y="0"
-                        width="4"
-                        rx="2"
-                        fill={brewStage === 1 ? '#93c5fd' : result.liquidColor}
-                        initial={{ height: 0 }}
-                        animate={{ height: 135 }}
-                        transition={{ duration: 0.4 }}
+                  {/* 1. V60 POUR-OVER SVG */}
+                  {config.method === 'v60' && (
+                    <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
+                      {brewStage >= 1 && (
+                        <motion.rect
+                          x="68"
+                          y="0"
+                          width="4"
+                          rx="2"
+                          fill={brewStage === 1 ? '#93c5fd' : result.liquidColor}
+                          initial={{ height: 0 }}
+                          animate={{ height: 135 }}
+                          transition={{ duration: 0.4 }}
+                        />
+                      )}
+                      <polygon
+                        points="42,24 98,24 80,56 60,56"
+                        fill="#292524"
+                        stroke="#a8a29e"
+                        strokeWidth="2.5"
                       />
-                    )}
-                    <polygon
-                      points="42,24 98,24 80,56 60,56"
-                      fill="#292524"
-                      stroke="#a8a29e"
-                      strokeWidth="2.5"
-                    />
-                    <motion.rect
-                      x="38"
-                      width="64"
-                      rx="6"
-                      fill={result.liquidColor}
-                      initial={{ y: 140, height: 0 }}
-                      animate={{
-                        y: brewStage === 2 ? 82 : 130,
-                        height: brewStage === 2 ? 58 : 10
-                      }}
-                      transition={{ duration: 2, ease: 'easeInOut' }}
-                    />
-                    <rect
-                      x="36"
-                      y="62"
-                      width="68"
-                      height="80"
-                      rx="10"
-                      fill="none"
-                      stroke="#a8a29e"
-                      strokeWidth="3"
-                    />
-                    <rect x="20" y="144" width="100" height="6" rx="3" fill="#78350f" />
-                  </svg>
+                      <motion.rect
+                        x="38"
+                        width="64"
+                        rx="6"
+                        fill={result.liquidColor}
+                        initial={{ y: 140, height: 0 }}
+                        animate={{
+                          y: brewStage === 2 ? 82 : 130,
+                          height: brewStage === 2 ? 58 : 10
+                        }}
+                        transition={{ duration: 2, ease: 'easeInOut' }}
+                      />
+                      <rect
+                        x="36"
+                        y="62"
+                        width="68"
+                        height="80"
+                        rx="10"
+                        fill="none"
+                        stroke="#a8a29e"
+                        strokeWidth="3"
+                      />
+                      <rect x="20" y="144" width="100" height="6" rx="3" fill="#78350f" />
+                    </svg>
+                  )}
+
+                  {/* 2. ESPRESSO PORTAFILTER & DEMITASSE CUP SVG */}
+                  {config.method === 'espresso' && (
+                    <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
+                      {/* Machine Grouphead */}
+                      <rect x="34" y="12" width="72" height="18" rx="4" fill="#44403c" stroke="#a8a29e" strokeWidth="2" />
+                      {/* Portafilter Basket + Handle */}
+                      <rect x="46" y="30" width="48" height="14" rx="4" fill="#292524" stroke="#d6d3d1" strokeWidth="2" />
+                      <rect x="94" y="34" width="38" height="6" rx="3" fill="#78350f" />
+                      {/* Dual Spouts */}
+                      <line x1="60" y1="44" x2="58" y2="52" stroke="#d6d3d1" strokeWidth="2.5" />
+                      <line x1="80" y1="44" x2="82" y2="52" stroke="#d6d3d1" strokeWidth="2.5" />
+
+                      {/* Twin Tiger-Striped Extraction Streams */}
+                      {brewStage >= 1 && (
+                        <>
+                          <motion.rect
+                            x="57"
+                            y="52"
+                            width="2.5"
+                            fill="#d97706"
+                            initial={{ height: 0 }}
+                            animate={{ height: 74 }}
+                            transition={{ duration: 0.4 }}
+                          />
+                          <motion.rect
+                            x="80.5"
+                            y="52"
+                            width="2.5"
+                            fill="#d97706"
+                            initial={{ height: 0 }}
+                            animate={{ height: 74 }}
+                            transition={{ duration: 0.4 }}
+                          />
+                        </>
+                      )}
+
+                      {/* Espresso Liquid + Golden Crema Layer */}
+                      <motion.rect
+                        x="47"
+                        width="46"
+                        rx="6"
+                        fill={result.liquidColor}
+                        initial={{ y: 128, height: 0 }}
+                        animate={{
+                          y: brewStage === 2 ? 96 : 120,
+                          height: brewStage === 2 ? 32 : 8
+                        }}
+                        transition={{ duration: 2, ease: 'easeInOut' }}
+                      />
+                      {brewStage === 2 && (
+                        <motion.rect
+                          x="47"
+                          y="93"
+                          width="46"
+                          height="5"
+                          rx="2"
+                          fill="#f59e0b"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ duration: 0.6 }}
+                        />
+                      )}
+
+                      {/* Ceramic Demitasse Cup & Handle */}
+                      <path
+                        d="M 45 84 L 95 84 L 91 124 Q 90 130 82 130 L 58 130 Q 50 130 49 124 Z"
+                        fill="none"
+                        stroke="#e7e5e4"
+                        strokeWidth="3"
+                      />
+                      <path
+                        d="M 94 92 Q 108 92 108 104 Q 108 116 92 116"
+                        fill="none"
+                        stroke="#e7e5e4"
+                        strokeWidth="3"
+                      />
+                      {/* Drip Tray */}
+                      <rect x="24" y="134" width="92" height="8" rx="3" fill="#57534e" />
+                    </svg>
+                  )}
+
+                  {/* 3. FRENCH PRESS IMMERSION & PLUNGER SVG */}
+                  {config.method === 'french-press' && (
+                    <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
+                      {/* Steeped Coffee Liquid */}
+                      <motion.rect
+                        x="42"
+                        width="56"
+                        rx="4"
+                        fill={result.liquidColor}
+                        initial={{ y: 138, height: 0 }}
+                        animate={{
+                          y: brewStage >= 1 ? 58 : 124,
+                          height: brewStage >= 1 ? 80 : 14
+                        }}
+                        transition={{ duration: 1.4, ease: 'easeInOut' }}
+                      />
+
+                      {/* Plunger Knob, Rod & Mesh Filter */}
+                      <motion.g
+                        initial={{ y: 0 }}
+                        animate={{ y: brewStage === 2 ? 64 : 0 }}
+                        transition={{ duration: 1.8, ease: 'easeInOut' }}
+                      >
+                        <circle cx="70" cy="14" r="6" fill="#d97706" />
+                        <line x1="70" y1="20" x2="70" y2="54" stroke="#d6d3d1" strokeWidth="3" />
+                        <rect x="44" y="54" width="52" height="5" rx="2" fill="#a8a29e" />
+                      </motion.g>
+
+                      {/* French Press Lid & Glass Beaker */}
+                      <rect x="38" y="34" width="64" height="7" rx="3" fill="#57534e" />
+                      <rect
+                        x="40"
+                        y="41"
+                        width="60"
+                        height="99"
+                        rx="8"
+                        fill="none"
+                        stroke="#a8a29e"
+                        strokeWidth="3"
+                      />
+                      {/* Handle */}
+                      <path
+                        d="M 100 56 L 114 56 Q 118 56 118 62 L 118 118 Q 118 124 114 124 L 100 124"
+                        fill="none"
+                        stroke="#78716c"
+                        strokeWidth="3"
+                      />
+                      <rect x="26" y="142" width="88" height="6" rx="3" fill="#78350f" />
+                    </svg>
+                  )}
                 </motion.div>
               )}
 
@@ -537,7 +743,7 @@ export default function App() {
                   <div className="border-b border-stone-800 pb-3 flex items-start justify-between gap-2">
                     <div>
                       <span className="text-xs uppercase tracking-wider text-amber-400">
-                        Tasting Notes • {config.waterTemp}°C
+                        Tasting Notes • {activeMethod.name} • {config.waterTemp}°C
                       </span>
                       <h2 className="text-xl font-bold capitalize">
                         {config.roast} Roast {BEANS[config.bean].name}
