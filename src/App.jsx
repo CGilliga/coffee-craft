@@ -45,113 +45,11 @@ const METHODS = {
   }
 };
 
-function OriginFlag({ country }) {
-  switch (country) {
-    case 'ethiopia':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Ethiopia flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="5.33" y="0" fill="#078930" />
-          <rect width="24" height="5.34" y="5.33" fill="#FCDD09" />
-          <rect width="24" height="5.33" y="10.67" fill="#DA121A" />
-          <circle cx="12" cy="8" r="3.4" fill="#0F47AF" />
-          <circle cx="12" cy="8" r="1.4" fill="#FCDD09" />
-        </svg>
-      );
-    case 'colombia':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Colombia flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="8" y="0" fill="#FCD116" />
-          <rect width="24" height="4" y="8" fill="#003893" />
-          <rect width="24" height="4" y="12" fill="#CE1126" />
-        </svg>
-      );
-    case 'sumatra':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Indonesia flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="8" y="0" fill="#CE1126" />
-          <rect width="24" height="8" y="8" fill="#FFFFFF" />
-        </svg>
-      );
-    case 'kenya':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Kenya flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="4.8" y="0" fill="#111111" />
-          <rect width="24" height="1" y="4.8" fill="#FFFFFF" />
-          <rect width="24" height="4.4" y="5.8" fill="#BB0000" />
-          <rect width="24" height="1" y="10.2" fill="#FFFFFF" />
-          <rect width="24" height="4.8" y="11.2" fill="#006600" />
-          <ellipse cx="12" cy="8" rx="2.2" ry="4.5" fill="#BB0000" stroke="#FFFFFF" strokeWidth="0.7" />
-        </svg>
-      );
-    case 'guatemala':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Guatemala flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="8" height="16" x="0" fill="#4997D0" />
-          <rect width="8" height="16" x="8" fill="#FFFFFF" />
-          <rect width="8" height="16" x="16" fill="#4997D0" />
-          <circle cx="12" cy="8" r="2" fill="#84A942" />
-        </svg>
-      );
-    case 'costa-rica':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Costa Rica flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="2.6" y="0" fill="#002B7F" />
-          <rect width="24" height="2.6" y="2.6" fill="#FFFFFF" />
-          <rect width="24" height="5.6" y="5.2" fill="#CE1126" />
-          <rect width="24" height="2.6" y="10.8" fill="#FFFFFF" />
-          <rect width="24" height="2.6" y="13.4" fill="#002B7F" />
-        </svg>
-      );
-    case 'brazil':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Brazil flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="16" fill="#009739" />
-          <polygon points="12,2 21,8 12,14 3,8" fill="#FEDD00" />
-          <circle cx="12" cy="8" r="3" fill="#012169" />
-        </svg>
-      );
-    case 'rwanda':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Rwanda flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="24" height="8" y="0" fill="#00A1DE" />
-          <rect width="24" height="4" y="8" fill="#FAD201" />
-          <rect width="24" height="4" y="12" fill="#20603D" />
-          <circle cx="18" cy="4" r="1.5" fill="#FAD201" />
-        </svg>
-      );
-    case 'panama':
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Panama flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <rect width="12" height="8" x="0" y="0" fill="#FFFFFF" />
-          <rect width="12" height="8" x="12" y="0" fill="#DA121A" />
-          <rect width="12" height="8" x="0" y="8" fill="#072357" />
-          <rect width="12" height="8" x="12" y="8" fill="#FFFFFF" />
-          <circle cx="6" cy="4" r="1.4" fill="#072357" />
-          <circle cx="18" cy="12" r="1.4" fill="#DA121A" />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 24 16" aria-label="Papua New Guinea flag" className="w-6 h-4 rounded-[3px] shadow-xs border border-stone-300 shrink-0">
-          <polygon points="0,0 24,0 24,16" fill="#CE1126" />
-          <polygon points="0,0 24,16 0,16" fill="#111111" />
-          <polygon points="17,3 18,5 20,5 18.5,6.5 19,8.5 17,7.2 15,8.5 15.5,6.5 14,5 16,5" fill="#FCD116" />
-        </svg>
-      );
-  }
-}
-
 const GRINDS = [
-  { value: 'coarse', label: 'Coarse (Sea Salt)', short: 'Coarse', dotSize: 'w-2.5 h-2.5', bestFor: 'French Press' },
-  { value: 'medium', label: 'Medium (Sand)', short: 'Medium', dotSize: 'w-2 h-2', bestFor: 'Drip / AeroPress' },
-  { value: 'medium-fine', label: 'Medium-Fine (Table Salt)', short: 'Med-Fine', dotSize: 'w-1.5 h-1.5', bestFor: 'V60 Pour-Over' },
-  { value: 'fine', label: 'Fine (Powdered Sugar)', short: 'Fine', dotSize: 'w-1 h-1', bestFor: 'Espresso' }
-];
-
-const TEMP_PRESETS = [
-  { temp: 88, label: '88°C Dark' },
-  { temp: 93, label: '93°C Med' },
-  { temp: 96, label: '96°C Light' }
+  { value: 'coarse', label: 'Coarse' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'medium-fine', label: 'Med-Fine' },
+  { value: 'fine', label: 'Fine' }
 ];
 
 const STORAGE_KEY = 'coffee-craft-history';
@@ -167,9 +65,285 @@ function loadJson(key, fallback) {
   }
 }
 
+function BrassShelfBag({ bag, onSelect }) {
+  const fillPct = Math.max(0, Math.min(100, Math.round((bag.gramsLeft / BAG_CAPACITY) * 100)));
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      className={`group w-20 sm:w-24 text-left rounded-t-sm rounded-b-lg border bg-gradient-to-b ${bag.bagColor} p-1.5 shadow-md hover:-translate-y-1 transition-transform focus:outline-none`}
+    >
+      <div className="flex items-center justify-between text-[8px] font-mono text-white/95 border-b border-dashed border-white/40 pb-0.5 mb-1">
+        <span className="truncate">{bag.countryName.split(' ')[0]}</span>
+        <span>{bag.gramsLeft}g</span>
+      </div>
+      <div className="h-1 w-full bg-black/25 rounded-full overflow-hidden mb-1">
+        <div className="h-full bg-white" style={{ width: `${fillPct}%` }} />
+      </div>
+      <div className="rounded-[4px] bg-white/95 text-stone-900 px-1 py-1">
+        <p className="text-[9px] font-bold leading-tight line-clamp-2">{bag.name}</p>
+      </div>
+    </button>
+  );
+}
+
+function CounterBag({ bag, active }) {
+  const fillPct = Math.max(0, Math.min(100, Math.round((bag.gramsLeft / BAG_CAPACITY) * 100)));
+  return (
+    <div
+      className={`w-24 rounded-t-md rounded-b-lg border bg-gradient-to-b ${bag.bagColor} p-1.5 shadow-xl ${
+        active ? 'ring-2 ring-amber-300/90' : ''
+      }`}
+    >
+      <div className="flex items-center justify-between text-[9px] font-mono text-white/95 border-b border-dashed border-white/40 pb-1 mb-1">
+        <span className="truncate">{bag.lotTag}</span>
+        <span>{bag.gramsLeft}g</span>
+      </div>
+      <div className="h-1 w-full bg-black/25 rounded-full overflow-hidden mb-1.5">
+        <div className="h-full bg-white" style={{ width: `${fillPct}%` }} />
+      </div>
+      <div className="rounded bg-white/95 text-stone-900 p-1.5">
+        <p className="text-[11px] font-bold leading-tight">{bag.name}</p>
+        <p className="text-[9px] text-stone-500 mt-0.5">{bag.process}</p>
+      </div>
+    </div>
+  );
+}
+
+function V60Graphic({ isSelected, isBrewing, activeStage, liquidColor }) {
+  const pouring = isBrewing && isSelected && activeStage >= 1;
+  const extracted = isBrewing && isSelected && activeStage === 2;
+  return (
+    <svg viewBox="0 0 64 80" className="w-11 h-14 drop-shadow">
+      {pouring && (
+        <motion.rect
+          x="31"
+          y="4"
+          width="2"
+          fill="#38bdf8"
+          initial={{ height: 0 }}
+          animate={{ height: 48 }}
+          transition={{ duration: 0.35 }}
+        />
+      )}
+      <polygon points="12,14 52,14 40,36 24,36" fill="#fafaf9" stroke="#d6d3d1" strokeWidth="2" />
+      <rect x="14" y="40" width="36" height="32" rx="6" fill="none" stroke="#d6d3d1" strokeWidth="2" />
+      <motion.rect
+        x="16"
+        width="32"
+        rx="4"
+        fill={liquidColor}
+        initial={{ y: 70, height: 0 }}
+        animate={extracted ? { y: 52, height: 18 } : { y: 63, height: 7 }}
+        transition={{ duration: 1.2 }}
+      />
+    </svg>
+  );
+}
+
+function FrenchPressGraphic({ isSelected, isBrewing, activeStage, liquidColor }) {
+  const steeped = isBrewing && isSelected && activeStage >= 1;
+  const pressed = isBrewing && isSelected && activeStage === 2;
+  return (
+    <svg viewBox="0 0 64 80" className="w-11 h-14 drop-shadow">
+      <rect x="14" y="20" width="34" height="52" rx="5" fill="none" stroke="#d6d3d1" strokeWidth="2" />
+      <path d="M48 30 H55 Q58 30 58 34 V60 Q58 64 55 64 H48" fill="none" stroke="#d6d3d1" strokeWidth="2" />
+      <motion.rect
+        x="16"
+        width="30"
+        rx="4"
+        fill={liquidColor}
+        initial={{ y: 70, height: 0 }}
+        animate={steeped ? { y: 36, height: 34 } : { y: 58, height: 12 }}
+        transition={{ duration: 1.2 }}
+      />
+      <motion.g
+        animate={pressed ? { y: 22 } : { y: 0 }}
+        transition={{ duration: 1.2 }}
+      >
+        <circle cx="31" cy="8" r="3.5" fill="#d97706" />
+        <line x1="31" y1="11.5" x2="31" y2="32" stroke="#e7e5e4" strokeWidth="2" />
+        <line x1="17" y1="32" x2="45" y2="32" stroke="#e7e5e4" strokeWidth="2.5" />
+      </motion.g>
+    </svg>
+  );
+}
+
+function CoffeeScoopGraphic({ weight }) {
+  const beanDots = Math.max(2, Math.min(6, Math.round((weight - 12) / 2)));
+  return (
+    <svg viewBox="0 0 64 28" className="w-12 h-5 shrink-0" aria-hidden="true">
+      <rect x="2" y="11" width="22" height="5" rx="2.5" fill="#d6c7b2" stroke="#57534e" strokeWidth="1.5" />
+      <ellipse cx="42" cy="14" rx="18" ry="9" fill="#44403c" stroke="#a8a29e" strokeWidth="1.5" />
+      {Array.from({ length: beanDots }).map((_, i) => (
+        <ellipse
+          key={i}
+          cx={34 + i * 3.2}
+          cy={13 + (i % 2 === 0 ? -1.5 : 1.5)}
+          rx="2.3"
+          ry="1.5"
+          fill="#78350f"
+          transform={`rotate(${i * 25} ${34 + i * 3.2} 13)`}
+        />
+      ))}
+    </svg>
+  );
+}
+
+function WhiteMugGraphic({ isBrewing, activeStage, liquidColor }) {
+  const filled = isBrewing && activeStage === 2;
+  return (
+    <div className="shrink-0 flex flex-col items-center pb-1">
+      <svg viewBox="0 0 64 64" className="w-12 h-12 drop-shadow" aria-label="Plain white mug">
+        <path d="M46 22 H54 Q59 22 59 28 V42 Q59 48 54 48 H46" fill="none" stroke="#e7e5e4" strokeWidth="4" />
+        <rect x="10" y="16" width="36" height="38" rx="6" fill="#fafaf9" stroke="#d6d3d1" strokeWidth="2" />
+        <motion.rect
+          x="13"
+          width="30"
+          rx="4"
+          fill={liquidColor}
+          initial={{ y: 51, height: 0 }}
+          animate={filled ? { y: 27, height: 24 } : { y: 47, height: 4 }}
+          transition={{ duration: 1.1 }}
+        />
+      </svg>
+      <span className="text-[9px] text-stone-400 mt-0.5">Mug</span>
+    </div>
+  );
+}
+
+function EspressoHeroMachine({ grind, isBrewing, activeStage, isSelected, onCycleGrind, onSelect }) {
+  const idx = GRINDS.findIndex((g) => g.value === grind);
+  const safeIdx = idx >= 0 ? idx : 0;
+  const dialAngle = -45 + safeIdx * 30;
+  const grinding = isBrewing && activeStage === 0;
+  const extracting = isBrewing && isSelected && activeStage >= 1;
+
+  return (
+    <div className="relative flex flex-col items-center">
+      <div
+        className={`relative transition ${isSelected ? 'drop-shadow-[0_0_12px_rgba(251,191,36,0.45)]' : 'opacity-90 hover:opacity-100'}`}
+      >
+        <motion.svg
+          viewBox="0 0 170 185"
+          className="w-28 h-32 drop-shadow-[0_10px_14px_rgba(0,0,0,0.55)]"
+          animate={grinding ? { x: [-1.5, 1.5, -1.5, 0] } : { x: 0 }}
+          transition={grinding ? { repeat: Infinity, duration: 0.18 } : { duration: 0.2 }}
+        >
+          {/* Hopper */}
+          <path d="M46 10 H104 L94 36 H56 Z" fill="#2c2927" stroke="#9ca3af" strokeWidth="2" />
+          {/* Brushed steel chassis (click to select espresso) */}
+          <rect
+            x="24"
+            y="36"
+            width="122"
+            height="114"
+            rx="14"
+            fill="#b8bcc0"
+            stroke="#52525b"
+            strokeWidth="2.5"
+            onClick={onSelect}
+            className="cursor-pointer"
+          />
+          <rect
+            x="34"
+            y="46"
+            width="102"
+            height="36"
+            rx="6"
+            fill="#1c1917"
+            onClick={onSelect}
+            className="cursor-pointer"
+          />
+          <text
+            x="85"
+            y="69"
+            textAnchor="middle"
+            fill="#e7e5e4"
+            fontSize="11"
+            fontFamily="monospace"
+            onClick={onSelect}
+            className="cursor-pointer select-none"
+          >
+            {GRINDS[safeIdx]?.label.toUpperCase()}
+          </text>
+
+          {/* Grind toggle dial directly on the machine graphic */}
+          <g
+            role="button"
+            tabIndex={0}
+            aria-label={`Grind toggle, current ${grind}. Click to change.`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onCycleGrind();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                onCycleGrind();
+              }
+            }}
+            className="cursor-pointer group"
+          >
+            <title>{`Grind: ${GRINDS[safeIdx]?.label} (click to toggle)`}</title>
+            <circle
+              cx="45"
+              cy="124"
+              r="15"
+              fill="#1c1917"
+              stroke="#fbbf24"
+              strokeWidth="2"
+            />
+            <line
+              x1="45"
+              y1="124"
+              x2="45"
+              y2="113"
+              stroke="#fbbf24"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              transform={`rotate(${dialAngle} 45 124)`}
+            />
+            <circle cx="45" cy="124" r="2.5" fill="#fef3c7" />
+          </g>
+
+          {/* Steam wand */}
+          <path d="M136 96 L152 138" stroke="#d4d4d8" strokeWidth="5" strokeLinecap="round" />
+          {/* Grouphead & portafilter */}
+          <rect x="58" y="92" width="54" height="14" rx="3" fill="#27272a" />
+          <rect x="92" y="97" width="38" height="6" rx="2" fill="#18181b" />
+          {extracting && (
+            <motion.rect
+              x="83"
+              y="106"
+              width="4"
+              fill="#d97706"
+              initial={{ height: 0 }}
+              animate={{ height: 34 }}
+            />
+          )}
+          {/* Drip tray */}
+          <rect x="18" y="150" width="134" height="22" rx="4" fill="#9ca3af" stroke="#3f3f46" strokeWidth="2" />
+        </motion.svg>
+      </div>
+    </div>
+  );
+}
+
+
+
+
+
+
+
+
+
+
+
 export default function App() {
-  const [phase, setPhase] = useState('configure'); // 'configure' | 'brew' | 'summary'
-  const [brewStage, setBrewStage] = useState(0);    // 0: Prep/Grind, 1: Bloom/Steep, 2: Extract/Plunge
+  const [phase, setPhase] = useState('configure');
+  const [brewStage, setBrewStage] = useState(0);
 
   const [pantry, setPantry] = useState(() => {
     const saved = loadJson(PANTRY_KEY, null);
@@ -181,12 +355,9 @@ export default function App() {
   });
   const [hallOfFame, setHallOfFame] = useState(() => loadJson(HOF_KEY, []));
   const [history, setHistory] = useState(() => loadJson(STORAGE_KEY, []));
-
-  // Active drawer: 'worktop' | 'history' | 'hof' | 'stock'
   const [drawer, setDrawer] = useState('worktop');
   const [onlyFavourites, setOnlyFavourites] = useState(false);
 
-  // Regional restocker state
   const [stockRegion, setStockRegion] = useState('east-africa');
   const [stockCountry, setStockCountry] = useState('ethiopia');
   const [lastStockedBag, setLastStockedBag] = useState(null);
@@ -195,98 +366,27 @@ export default function App() {
   const shelfBags = pantry.filter((b) => b.id !== activeBag?.id);
 
   const [config, setConfig] = useState({
-    method: 'v60',
+    method: 'espresso',
     roast: 'light',
     weight: 18,
     grind: 'medium-fine',
     waterTemp: 93
   });
-
   const [currentBrewId, setCurrentBrewId] = useState(null);
 
-  const evalInput = {
-    ...config,
-    bean: activeBag?.countryKey || 'ethiopia'
-  };
-  const result = evaluateCoffee(evalInput);
-  const activeMethod = METHODS[config.method] || METHODS.v60;
+  const result = evaluateCoffee({ ...config, bean: activeBag?.countryKey || 'ethiopia' });
+  const activeMethod = METHODS[config.method] || METHODS.espresso;
+  const hasEnoughBeans = Boolean(activeBag && activeBag.gramsLeft >= config.weight);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-    } catch {
-      // Ignore storage quota errors
-    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history)); } catch {}
   }, [history]);
-
   useEffect(() => {
-    try {
-      localStorage.setItem(PANTRY_KEY, JSON.stringify(pantry));
-    } catch {
-      // Ignore storage quota errors
-    }
+    try { localStorage.setItem(PANTRY_KEY, JSON.stringify(pantry)); } catch {}
   }, [pantry]);
-
   useEffect(() => {
-    try {
-      localStorage.setItem(HOF_KEY, JSON.stringify(hallOfFame));
-    } catch {
-      // Ignore storage quota errors
-    }
+    try { localStorage.setItem(HOF_KEY, JSON.stringify(hallOfFame)); } catch {}
   }, [hallOfFame]);
-
-  const handleSelectRegion = (regionKey) => {
-    setStockRegion(regionKey);
-    const firstCountry = Object.keys(REGIONS[regionKey].countries)[0];
-    setStockCountry(firstCountry);
-    setLastStockedBag(null);
-  };
-
-  const handleGenerateBagToShelf = () => {
-    if (pantry.length >= MAX_SHELF_BAGS + 1) return;
-    const newBag = generateRegionalBag(stockRegion, stockCountry);
-    setPantry((prev) => [...prev, newBag]);
-    setLastStockedBag(newBag);
-    if (!activeBag) {
-      setSelectedBagId(newBag.id);
-    }
-  };
-
-  const retireActiveBag = (destination) => {
-    if (!activeBag) return;
-    if (destination === 'hof') {
-      const avgYield =
-        activeBag.yieldHistory.length > 0
-          ? (
-              activeBag.yieldHistory.reduce((sum, y) => sum + y, 0) /
-              activeBag.yieldHistory.length
-            ).toFixed(1)
-          : '20.0';
-      const archived = {
-        ...activeBag,
-        retiredAt: new Date().toLocaleDateString(),
-        avgYield
-      };
-      setHallOfFame((prev) => [archived, ...prev]);
-    }
-
-    const remaining = pantry.filter((b) => b.id !== activeBag.id);
-    setPantry(remaining);
-    setSelectedBagId(remaining[0]?.id || null);
-    if (phase === 'summary') {
-      setPhase('configure');
-    }
-  };
-
-  const hasEnoughBeans = activeBag && activeBag.gramsLeft >= config.weight;
-  const isBagDepleted = activeBag && activeBag.gramsLeft < 14;
-
-  const startBrewing = () => {
-    if (!hasEnoughBeans) return;
-    setBrewStage(0);
-    setDrawer('worktop');
-    setPhase('brew');
-  };
 
   useEffect(() => {
     if (phase !== 'brew' || !activeBag) return;
@@ -298,14 +398,12 @@ export default function App() {
         id,
         createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         bagName: activeBag.name,
-        countryKey: activeBag.countryKey,
         config: { ...config, bean: activeBag.countryKey },
         extraction: result.extraction,
         extractionYield: result.extractionYield,
         verdict: result.verdict,
         favourite: false
       };
-
       setPantry((prev) =>
         prev.map((bag) =>
           bag.id === activeBag.id
@@ -318,1107 +416,358 @@ export default function App() {
             : bag
         )
       );
-
       setHistory((prev) => [entry, ...prev]);
       setCurrentBrewId(id);
       setPhase('summary');
     }, 6000);
-
     return () => [t1, t2, t3].forEach(clearTimeout);
   }, [phase, activeBag, config, result.extraction, result.extractionYield, result.verdict]);
 
-  const toggleFavourite = (id) => {
-    setHistory((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, favourite: !item.favourite } : item))
-    );
+  const cycleGrind = () => {
+    const idx = GRINDS.findIndex((g) => g.value === config.grind);
+    setConfig((prev) => ({ ...prev, grind: GRINDS[(idx + 1) % GRINDS.length].value }));
   };
 
-  const loadRecipe = (savedConfig) => {
-    setConfig({
-      method: savedConfig.method || 'v60',
-      roast: savedConfig.roast || 'light',
-      weight: savedConfig.weight || 18,
-      grind: savedConfig.grind || 'medium-fine',
-      waterTemp: savedConfig.waterTemp || 93
-    });
-    const matchingBag = pantry.find((b) => b.countryKey === savedConfig.bean && b.gramsLeft >= (savedConfig.weight || 18));
-    if (matchingBag) {
-      setSelectedBagId(matchingBag.id);
+  const stepWeight = (delta) => {
+    setConfig((prev) => ({ ...prev, weight: Math.max(14, Math.min(22, prev.weight + delta)) }));
+  };
+
+  const retireActiveBag = (destination) => {
+    if (!activeBag) return;
+    if (destination === 'hof') {
+      const avgYield =
+        activeBag.yieldHistory.length > 0
+          ? (activeBag.yieldHistory.reduce((s, y) => s + y, 0) / activeBag.yieldHistory.length).toFixed(1)
+          : '20.0';
+      setHallOfFame((prev) => [{ ...activeBag, retiredAt: new Date().toLocaleDateString(), avgYield }, ...prev]);
     }
-    setDrawer('worktop');
+    const remaining = pantry.filter((b) => b.id !== activeBag.id);
+    setPantry(remaining);
+    setSelectedBagId(remaining[0]?.id || null);
     setPhase('configure');
   };
 
-  const currentBrew = history.find((item) => item.id === currentBrewId);
-  const visibleHistory = onlyFavourites ? history.filter((item) => item.favourite) : history;
-  const activeGrind = GRINDS.find((g) => g.value === config.grind) || GRINDS[2];
-  const tempPercent = ((config.waterTemp - 85) / (96 - 85)) * 100;
-  const stageLabels = activeMethod.stages(config.weight, config.grind, config.waterTemp);
+  const handleGenerateBagToShelf = () => {
+    if (pantry.length >= MAX_SHELF_BAGS + 1) return;
+    const newBag = generateRegionalBag(stockRegion, stockCountry);
+    setPantry((prev) => [...prev, newBag]);
+    setLastStockedBag(newBag);
+  };
+
+  const currentBrew = history.find((h) => h.id === currentBrewId);
+  const visibleHistory = onlyFavourites ? history.filter((h) => h.favourite) : history;
 
   return (
     <div
-      className="min-h-screen text-stone-900 flex items-center justify-center p-4 sm:p-6"
-      style={{
-        background:
-          'radial-gradient(circle at 50% 0%, #fffbf5 0%, #f3eadc 55%, #e5d7c3 100%)'
-      }}
-    >
-      {/* Kitchen Room Frame */}
-      <div className="w-full max-w-4xl rounded-3xl border border-stone-300/90 bg-white/95 shadow-[0_20px_60px_rgba(120,85,50,0.14)] overflow-hidden">
-        
-        {/* Overhead Kitchen Backsplash Header */}
-        <div className="px-6 py-4 bg-amber-50/90 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-3">
-            <div className="w-3 h-3 rounded-full bg-amber-500 shadow-[0_0_10px_#f59e0b]" />
-            <div>
-              <h1 className="text-xl font-bold tracking-tight text-amber-800">Brew Lab</h1>
-              <p className="text-[11px] uppercase tracking-widest text-stone-500">
-                Shelf & Countertop Roastery
-              </p>
-            </div>
-          </div>
+  className="min-h-screen flex flex-col justify-between text-stone-900 overflow-x-hidden px-6 sm:px-16 lg:px-28 pt-5 pb-0"
+  style={{
+    backgroundImage:
+      'linear-gradient(to bottom, #f4f1eb 0%, #eae5dc 68%, #d6cfc3 68%, #c7bfb1 100%)'
+  }}
+>
+  {/* Freestanding coffee cabinet unit framed inside the room */}
+  <div className="w-full max-w-4xl mx-auto flex-1 flex flex-col justify-end">
+      {/* WALL + BRASS SHELF + TRAILING VINES */}
+      <section className="relative bg-gradient-to-b from-[#f8f6f1] to-[#ebe6dc] px-4 sm:px-6 pt-4 pb-5 rounded-t-md border-x border-stone-300/70">
+        {/* Trailing ivy/pothos accent on right wall */}
+        <svg viewBox="0 0 120 260" className="hidden md:block absolute right-4 top-0 w-24 h-60 pointer-events-none opacity-90">
+          <path d="M90 0 Q70 70 95 140 T80 250" fill="none" stroke="#3f6212" strokeWidth="2.5" />
+          <ellipse cx="82" cy="45" rx="10" ry="6" fill="#4d7c0f" transform="rotate(-25 82 45)" />
+          <ellipse cx="100" cy="85" rx="11" ry="6" fill="#3f6212" transform="rotate(30 100 85)" />
+          <ellipse cx="76" cy="130" rx="10" ry="6" fill="#65a30d" transform="rotate(-20 76 130)" />
+          <ellipse cx="92" cy="185" rx="11" ry="6" fill="#365314" transform="rotate(20 92 185)" />
+        </svg>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setDrawer(drawer === 'stock' ? 'worktop' : 'stock')}
-              className={`text-xs font-semibold px-3 py-2 rounded-xl border transition ${
-                drawer === 'stock'
-                  ? 'bg-amber-600 text-white border-amber-700'
-                  : 'bg-amber-100 hover:bg-amber-200 border-amber-300 text-amber-950'
-              }`}
-            >
-              + Stock Shelf ({pantry.length}/{MAX_SHELF_BAGS + 1})
+        {/* Minimal floating bar header */}
+        <header className="relative z-10 max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight">Brew Lab</h1>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => setDrawer(drawer === 'stock' ? 'worktop' : 'stock')} className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/85 border border-stone-300">
+              + Stock ({pantry.length}/{MAX_SHELF_BAGS + 1})
             </button>
-
-            <button
-              type="button"
-              onClick={() => setDrawer(drawer === 'hof' ? 'worktop' : 'hof')}
-              className={`text-xs font-semibold px-3 py-2 rounded-xl border transition ${
-                drawer === 'hof'
-                  ? 'bg-stone-900 text-amber-300 border-stone-900'
-                  : 'bg-white hover:bg-stone-100 border-stone-300 text-stone-800'
-              }`}
-            >
+            <button type="button" onClick={() => setDrawer(drawer === 'hof' ? 'worktop' : 'hof')} className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/85 border border-stone-300">
               Hall of Fame ({hallOfFame.length})
             </button>
-
-            <button
-              type="button"
-              onClick={() => setDrawer(drawer === 'history' ? 'worktop' : 'history')}
-              className={`text-xs font-semibold px-3 py-2 rounded-xl border transition ${
-                drawer === 'history'
-                  ? 'bg-stone-900 text-white border-stone-900'
-                  : 'bg-white hover:bg-stone-100 border-stone-300 text-stone-800'
-              }`}
-            >
-              {drawer === 'history' ? 'Back to Worktop' : `History (${history.length})`}
+            <button type="button" onClick={() => setDrawer(drawer === 'history' ? 'worktop' : 'history')} className="text-xs font-semibold px-3 py-1.5 rounded-full bg-stone-900 text-white">
+              {drawer === 'history' ? 'Back to Bar' : `History (${history.length})`}
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* DRAWER 1: REGIONAL ROASTERY SUPPLIER (STOCK SHELF) */}
-        {drawer === 'stock' && (
-          <div className="p-6 space-y-5 bg-amber-50/30">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
-              <div>
-                <h2 className="text-lg font-bold text-stone-900">Stock Your Coffee Shelf</h2>
-                <p className="text-xs text-stone-600">
-                  Pick a growing region and country to order a freshly roasted 250g single-origin lot.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDrawer('worktop')}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-stone-900 text-white"
-              >
-                Done
-              </button>
-            </div>
-
-            {/* Step A: Pick Region */}
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                1. Choose Coffee Region
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-2">
-                {Object.entries(REGIONS).map(([rKey, reg]) => {
-                  const active = stockRegion === rKey;
-                  return (
-                    <button
-                      key={rKey}
-                      type="button"
-                      onClick={() => handleSelectRegion(rKey)}
-                      className={`p-3 rounded-2xl border text-left transition ${
-                        active
-                          ? 'bg-amber-100/80 border-amber-500 text-amber-950 ring-1 ring-amber-400'
-                          : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300'
-                      }`}
-                    >
-                      <p className="font-bold text-sm">{reg.name}</p>
-                      <p className="text-[11px] text-stone-600 mt-1">{reg.description}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step B: Pick Country Within Region */}
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                2. Choose Country in {REGIONS[stockRegion].name}
-              </span>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-2">
-                {Object.entries(REGIONS[stockRegion].countries).map(([cKey, c]) => {
-                  const active = stockCountry === cKey;
-                  return (
-                    <button
-                      key={cKey}
-                      type="button"
-                      onClick={() => {
-                        setStockCountry(cKey);
-                        setLastStockedBag(null);
-                      }}
-                      className={`p-3 rounded-2xl border text-left flex flex-col justify-between gap-2 transition ${
-                        active
-                          ? 'bg-stone-900 text-white border-stone-900 shadow-sm'
-                          : 'bg-white border-stone-200 text-stone-800 hover:border-stone-300'
-                      }`}
-                    >
-                      <OriginFlag country={cKey} />
-                      <div>
-                        <p className="font-bold text-xs leading-tight">{c.countryName}</p>
-                        <p className={`text-[10px] mt-0.5 ${active ? 'text-amber-300' : 'text-stone-500'}`}>
-                          {c.notePool.slice(0, 2).join(', ')}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step C: Generate Random Lot Bag */}
-            <div className="rounded-2xl bg-white border border-stone-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-800">
-                  Roaster Surprise Lot • {REGIONS[stockRegion].countries[stockCountry]?.countryName}
-                </p>
-                <p className="text-xs text-stone-600 mt-0.5">
-                  Generates a 250g pouch with authentic farm micro-region, elevation, process & tasting notes.
-                </p>
-              </div>
-
-              {pantry.length >= MAX_SHELF_BAGS + 1 ? (
-                <span className="text-xs font-semibold px-3 py-2 rounded-xl bg-stone-100 text-stone-600 border border-stone-200 shrink-0">
-                  Shelf Full ({MAX_SHELF_BAGS + 1} bags max)
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleGenerateBagToShelf}
-                  className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs shadow-xs shrink-0 transition"
-                >
-                  Roast & Add Bag to Shelf (250g)
-                </button>
-              )}
-            </div>
-
-            {lastStockedBag && (
-              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <OriginFlag country={lastStockedBag.countryKey} />
-                  <div>
-                    <p className="text-xs font-bold text-emerald-950">
-                      Added to Shelf: {lastStockedBag.name} ({lastStockedBag.lotTag})
-                    </p>
-                    <p className="text-[11px] text-emerald-800">
-                      {lastStockedBag.elevation} • {lastStockedBag.process} •{' '}
-                      {lastStockedBag.notes.join(' • ')}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedBagId(lastStockedBag.id);
+        {/* BRASS WALL SHELF WITH UNSELECTED BAGS & CERAMICS */}
+        <div className="relative z-10 max-w-5xl mx-auto mt-2">
+          <div className="flex items-end justify-between gap-2 px-3 min-h-[108px]">
+            <div className="flex flex-wrap items-end gap-2">
+              {shelfBags.map((bag) => (
+                <BrassShelfBag
+                  key={bag.id}
+                  bag={bag}
+                  onSelect={() => {
+                    setSelectedBagId(bag.id);
                     setDrawer('worktop');
+                    setPhase('configure');
                   }}
-                  className="text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-700 text-white hover:bg-emerald-600 shrink-0"
-                >
-                  Bring to Counter
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* DRAWER 2: HALL OF FAME (RETIRED MEMORABLE BAGS) */}
-        {drawer === 'hof' && (
-          <div className="p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-stone-200 pb-3">
-              <div>
-                <h2 className="text-lg font-bold text-stone-900">Roastery Hall of Fame</h2>
-                <p className="text-xs text-stone-600">
-                  Finished coffee pouches you chose to enshrine after their final cup.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDrawer('worktop')}
-                className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-stone-900 text-white"
-              >
-                Back to Worktop
-              </button>
+                />
+              ))}
             </div>
+            {/* Ceramic vessels on right end of brass shelf */}
+            <div className="hidden sm:flex items-end gap-2 pb-0.5 shrink-0">
+              <div className="w-9 h-9 rounded-full bg-stone-300 border border-stone-400 shadow-inner" />
+              <div className="w-6 h-10 rounded-t-sm bg-white/90 border border-stone-300" />
+              <div className="w-6 h-10 rounded-t-sm bg-white/90 border border-stone-300" />
+            </div>
+          </div>
+          {/* Brushed brass shelf bar */}
+          <div className="h-3.5 rounded-xs bg-gradient-to-b from-[#e6cf8b] via-[#c5a04d] to-[#8c6b26] shadow-[0_8px_16px_rgba(0,0,0,0.2)] border-t border-[#fff0bd]" />
+        </div>
+      </section>
 
-            {hallOfFame.length === 0 ? (
-              <p className="text-sm text-stone-500 text-center py-10">
-                No bags in the Hall of Fame yet. Finish a 250g pouch on the counter and enshrine it here!
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-h-96 overflow-y-auto pr-1">
-                {hallOfFame.map((bag, idx) => (
-                  <div
-                    key={`${bag.id}-${idx}`}
-                    className={`rounded-2xl p-3 border bg-gradient-to-b ${bag.bagColor} shadow-sm`}
+      {/* DARK SOAPSTONE COUNTERTOP + BRASS TAPS + APPLIANCES */}
+      <main className="relative bg-gradient-to-b from-[#1f2327] via-[#171a1d] to-[#111315] text-stone-100 px-4 py-3.5 border-t-[8px] border-[#2c3136] shadow-[0_-8px_24px_rgba(0,0,0,0.3)]">
+        <div className="max-w-4xl mx-auto">
+          {drawer === 'stock' && (
+            <div className="space-y-3 bg-stone-900/90 p-5 rounded-2xl border border-stone-700">
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(REGIONS).map(([rKey, reg]) => (
+                  <button
+                    key={rKey}
+                    type="button"
+                    onClick={() => {
+                      setStockRegion(rKey);
+                      setStockCountry(Object.keys(reg.countries)[0]);
+                      setLastStockedBag(null);
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold ${stockRegion === rKey ? 'bg-amber-400 text-stone-950' : 'bg-stone-800 text-stone-200'}`}
                   >
-                    <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/30 text-white">
-                      <span className="text-[9px] font-mono font-bold uppercase">
-                        ★ Hall of Fame
-                      </span>
-                      <span className="text-[9px] font-mono">{bag.brewsCount} Brews</span>
-                    </div>
-                    <div className="rounded-xl p-2.5 bg-white text-stone-900">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[9px] font-bold uppercase text-amber-800">
-                          Avg {bag.avgYield}% Yield
-                        </span>
-                        <OriginFlag country={bag.countryKey} />
-                      </div>
-                      <p className="font-extrabold text-xs">{bag.name}</p>
-                      <p className="text-[10px] text-stone-500 mt-0.5">
-                        {bag.elevation} • {bag.process}
-                      </p>
-                      <div className="flex flex-wrap gap-1 mt-2 pt-1.5 border-t border-stone-200">
-                        {bag.notes.map((n) => (
-                          <span
-                            key={n}
-                            className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200"
-                          >
-                            {n}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                    {reg.name}
+                  </button>
                 ))}
               </div>
-            )}
-          </div>
-        )}
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(REGIONS[stockRegion].countries).map(([cKey, c]) => (
+                  <button
+                    key={cKey}
+                    type="button"
+                    onClick={() => setStockCountry(cKey)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${stockCountry === cKey ? 'bg-white text-stone-950' : 'bg-stone-800 text-stone-300'}`}
+                  >
+                    {c.countryName}
+                  </button>
+                ))}
+                <button type="button" onClick={handleGenerateBagToShelf} className="px-4 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-stone-950">
+                  Roast & Add Bag to Shelf (250g)
+                </button>
+              </div>
+              {lastStockedBag && (
+                <div className="flex items-center justify-between text-xs bg-emerald-950/70 border border-emerald-700 px-3 py-2 rounded-lg">
+                  <span>Added to Shelf: <strong>{lastStockedBag.name}</strong></span>
+                  <button type="button" onClick={() => { setSelectedBagId(lastStockedBag.id); setDrawer('worktop'); }} className="px-2.5 py-1 rounded bg-emerald-500 text-stone-950 font-bold">
+                    Bring to Counter
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
 
-        {/* DRAWER 3: BREW HISTORY LOGBOOK */}
-        {drawer === 'history' && (
-          <div className="p-6 space-y-4">
-            <div className="flex items-center justify-between">
+          {drawer === 'hof' && (
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-stone-900/90 p-5 rounded-2xl border border-stone-700">
+              {hallOfFame.length === 0 ? (
+                <p className="col-span-full text-sm text-stone-400 text-center py-6">No finished bags enshrined yet.</p>
+              ) : (
+                hallOfFame.map((bag, i) => <CounterBag key={`${bag.id}-${i}`} bag={bag} />)
+              )}
+            </div>
+          )}
+
+          {drawer === 'history' && (
+            <div className="space-y-2.5 bg-stone-900/90 p-5 rounded-2xl border border-stone-700">
               <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setOnlyFavourites(false)}
-                  className={`text-xs px-3 py-1.5 rounded-lg border ${
-                    !onlyFavourites
-                      ? 'bg-amber-500 text-white border-amber-600 font-semibold'
-                      : 'bg-stone-100 border-stone-300 text-stone-700'
-                  }`}
-                >
+                <button type="button" onClick={() => setOnlyFavourites(false)} className={`text-xs px-3 py-1 rounded-full ${!onlyFavourites ? 'bg-amber-400 text-stone-950 font-bold' : 'bg-stone-800'}`}>
                   All ({history.length})
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setOnlyFavourites(true)}
-                  className={`text-xs px-3 py-1.5 rounded-lg border ${
-                    onlyFavourites
-                      ? 'bg-amber-500 text-white border-amber-600 font-semibold'
-                      : 'bg-stone-100 border-stone-300 text-stone-700'
-                  }`}
-                >
+                <button type="button" onClick={() => setOnlyFavourites(true)} className={`text-xs px-3 py-1 rounded-full ${onlyFavourites ? 'bg-amber-400 text-stone-950 font-bold' : 'bg-stone-800'}`}>
                   Favourites ({history.filter((h) => h.favourite).length})
                 </button>
               </div>
-
-              {history.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setHistory([])}
-                  className="text-xs text-stone-500 hover:text-red-600 font-medium transition"
-                >
-                  Clear Log
-                </button>
-              )}
-            </div>
-
-            {visibleHistory.length === 0 ? (
-              <p className="text-sm text-stone-500 text-center py-10">
-                {onlyFavourites
-                  ? 'No favourite brews yet. Star a tasting card to save it here.'
-                  : 'Your barista logbook is empty. Brew a cup on the worktop!'}
-              </p>
-            ) : (
-              <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
-                {visibleHistory.map((item) => {
-                  const itemYield = item.extractionYield ?? (16 + (item.extraction / 100) * 8).toFixed(1);
-                  const itemMethod = METHODS[item.config.method || 'v60']?.short || 'V60';
-                  return (
-                    <div
-                      key={item.id}
-                      className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-between gap-3"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-semibold text-sm text-stone-900 capitalize truncate">
-                            {item.config.roast} {item.bagName || item.config.bean}
-                          </span>
-                          <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-stone-200 text-stone-800">
-                            {itemMethod}
-                          </span>
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
-                            {itemYield}% Yield
-                          </span>
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-800">
-                            Idx {item.extraction}/100
-                          </span>
-                        </div>
-                        <p className="text-xs text-stone-600 mt-1">
-                          {item.config.weight}g • {item.config.grind} • {item.config.waterTemp ?? 93}°C • {item.verdict}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          aria-label={item.favourite ? 'Unfavourite brew' : 'Favourite brew'}
-                          onClick={() => toggleFavourite(item.id)}
-                          className={`px-2.5 py-1.5 rounded-lg text-sm border transition ${
-                            item.favourite
-                              ? 'bg-amber-100 border-amber-400 text-amber-700'
-                              : 'bg-white border-stone-300 text-stone-500 hover:text-amber-600'
-                          }`}
-                        >
-                          {item.favourite ? '★' : '☆'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => loadRecipe(item.config)}
-                          className="text-xs px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white font-medium transition"
-                        >
-                          Load
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* MAIN VIEW: UPPER COFFEE SHELF + LOWER KITCHEN COUNTER */}
-        {drawer === 'worktop' && (
-          <div className="divide-y-4 divide-amber-900/20">
-            
-            {/* UPPER WALL SHELF: UNSELECTED COFFEES */}
-            <div className="px-6 pt-4 pb-3 bg-gradient-to-b from-amber-100/55 to-amber-50/40">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
-                  Upper Wall Shelf • Unselected Coffees ({shelfBags.length})
-                </span>
-                <span className="text-[11px] text-stone-500">
-                  Click a bag on the shelf to bring it down to the counter
-                </span>
-              </div>
-
-              {shelfBags.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-amber-900/25 py-3 px-4 flex items-center justify-between bg-white/60">
-                  <span className="text-xs text-stone-600">
-                    Your upper shelf has no reserve bags right now.
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setDrawer('stock')}
-                    className="text-xs font-bold text-amber-800 hover:underline"
-                  >
-                    + Order by Region
+              {visibleHistory.map((item) => (
+                <div key={item.id} className="p-3 rounded-xl bg-stone-800 flex items-center justify-between text-xs">
+                  <span><strong>{item.config.roast} {item.bagName}</strong> • {item.config.weight}g • {item.extractionYield}%</span>
+                  <button type="button" onClick={() => setHistory((prev) => prev.map((h) => (h.id === item.id ? { ...h, favourite: !h.favourite } : h)))} className="px-2.5 py-1 rounded bg-stone-700">
+                    {item.favourite ? '★ Saved' : '☆ Save'}
                   </button>
                 </div>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
-                  {shelfBags.map((bag) => {
-                    const fillPct = Math.round((bag.gramsLeft / BAG_CAPACITY) * 100);
-                    return (
-                      <button
-                        key={bag.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedBagId(bag.id);
-                          setPhase('configure');
-                        }}
-                        className={`group text-left rounded-t-lg rounded-b-xl pt-1.5 pb-2 px-2 border transition-all bg-gradient-to-b ${bag.bagColor} opacity-90 hover:opacity-100 hover:-translate-y-1 shadow-xs`}
-                      >
-                        <div className="flex items-center justify-between text-[8px] font-mono text-white/95 font-bold pb-1 mb-1 border-b border-dashed border-white/35">
-                          <span>{bag.lotTag}</span>
-                          <span>{bag.gramsLeft}g</span>
-                        </div>
-                        <div className="h-1 w-full bg-black/30 rounded-full overflow-hidden mb-1.5">
-                          <div className="h-full bg-white" style={{ width: `${fillPct}%` }} />
-                        </div>
-                        <div className="rounded-lg p-1.5 bg-white text-stone-900">
-                          <div className="flex items-center justify-between mb-0.5">
-                            <span className="text-[7px] font-bold uppercase text-stone-500 truncate">
-                              {bag.countryName}
-                            </span>
-                            <OriginFlag country={bag.countryKey} />
-                          </div>
-                          <p className="font-extrabold text-[10px] leading-tight line-clamp-2 min-h-[1.5rem]">
-                            {bag.name}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Solid Oak Wall Shelf Ledge */}
-              <div className="mt-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-800/45 via-amber-700/60 to-amber-800/45 shadow-inner" />
+              ))}
             </div>
+          )}
 
-            {/* FOREFRONT KITCHEN COUNTER */}
-            <div className="p-6 bg-white">
-              <AnimatePresence mode="wait">
-                {/* PHASE 1: COUNTERTOP BREWING STATIONS */}
-                {phase === 'configure' && (
-                  <motion.div
-                    key="config"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="space-y-5"
-                  >
-                    {/* FOREFRONT ACTIVE COFFEE BAG ON COUNTER + BREW METHOD */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-                      {/* Forefront Selected Coffee Bag */}
-                      <div className="md:col-span-5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block mb-1.5">
-                          Active Bag on Counter
-                        </span>
-
-                        {!activeBag ? (
-                          <div className="rounded-2xl border-2 border-dashed border-stone-300 p-5 text-center space-y-2">
-                            <p className="text-xs font-semibold text-stone-600">No coffee bag on the counter.</p>
-                            <button
-                              type="button"
-                              onClick={() => setDrawer('stock')}
-                              className="px-3.5 py-2 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold"
-                            >
-                              + Stock Shelf by Region
-                            </button>
-                          </div>
-                        ) : (
-                          <motion.div
-                            key={activeBag.id}
-                            layoutId={activeBag.id}
-                            className={`rounded-t-xl rounded-b-2xl pt-2 pb-3 px-3 border-2 bg-gradient-to-b ${activeBag.bagColor} shadow-[0_14px_28px_rgba(120,85,50,0.22)]`}
-                          >
-                            <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-dashed border-white/40 text-white">
-                              <span className="text-[9px] font-mono uppercase tracking-widest font-bold">
-                                Brew Lab • {activeBag.lotTag}
-                              </span>
-                              <span className="text-[10px] font-mono font-extrabold">
-                                {activeBag.gramsLeft}g / {BAG_CAPACITY}g
-                              </span>
-                            </div>
-
-                            <div className="h-1.5 w-full bg-black/30 rounded-full overflow-hidden mb-2">
-                              <div
-                                className="h-full bg-white transition-all duration-300"
-                                style={{ width: `${Math.round((activeBag.gramsLeft / BAG_CAPACITY) * 100)}%` }}
-                              />
-                            </div>
-
-                            <div className="rounded-xl p-3 bg-white text-stone-900 shadow-xs">
-                              <div className="flex items-center justify-between gap-2 mb-1">
-                                <span className="text-[9px] font-extrabold uppercase tracking-wider text-amber-800">
-                                  {activeBag.regionName} • {activeBag.countryName}
-                                </span>
-                                <OriginFlag country={activeBag.countryKey} />
-                              </div>
-
-                              <h2 className="font-extrabold text-base text-stone-900 leading-snug">
-                                {activeBag.name}
-                              </h2>
-                              <p className="text-[11px] text-stone-600 mt-0.5">
-                                {activeBag.elevation} • {activeBag.process}
-                              </p>
-
-                              <div className="flex flex-wrap gap-1 mt-2.5 pt-2 border-t border-stone-200">
-                                {activeBag.notes.map((note) => (
-                                  <span
-                                    key={note}
-                                    className="text-[10px] font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-800 border border-stone-200"
-                                  >
-                                    {note}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-                          </motion.div>
-                        )}
-                      </div>
-
-                      {/* Right Column: Brew Method & Roast Level */}
-                      <div className="md:col-span-7 flex flex-col justify-between space-y-4">
-                        <div>
-                          <div className="flex items-center justify-between mb-1.5">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
-                              1. Brew Method
-                            </span>
-                            <span className="text-xs font-medium text-stone-500">{activeMethod.tagline}</span>
-                          </div>
-
-                          <div className="grid grid-cols-3 gap-2">
-                            {Object.entries(METHODS).map(([key, m]) => {
-                              const selected = config.method === key;
-                              return (
-                                <button
-                                  key={key}
-                                  type="button"
-                                  onClick={() => setConfig({ ...config, method: key })}
-                                  className={`py-2.5 px-3 rounded-2xl border text-left transition ${
-                                    selected
-                                      ? 'bg-amber-50 border-amber-500 text-amber-950 shadow-xs ring-1 ring-amber-400'
-                                      : 'bg-stone-50 border-stone-200 text-stone-700 hover:border-stone-300'
-                                  }`}
-                                >
-                                  <p className="text-xs font-bold leading-tight">{m.name}</p>
-                                  <p className="text-[10px] text-stone-500 mt-0.5">Ratio {m.ratio}</p>
-                                </button>
-                              );
-                            })}
-                          </div>
-                        </div>
-
-                        <div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-500 block mb-1.5">
-                            Roast Profile
-                          </span>
-                          <div className="grid grid-cols-3 gap-2">
-                            {['light', 'medium', 'dark'].map((r) => (
-                              <button
-                                key={r}
-                                type="button"
-                                onClick={() => setConfig({ ...config, roast: r })}
-                                className={`py-2.5 rounded-xl capitalize text-xs font-semibold border transition ${
-                                  config.roast === r
-                                    ? 'bg-stone-900 text-amber-300 border-stone-900 shadow-xs'
-                                    : 'bg-stone-100 border-stone-200 text-stone-700 hover:bg-stone-200/70'
-                                }`}
-                              >
-                                {r} Roast
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Finished / Low Bag Action Banner (Bin It or Hall of Fame) */}
-                        {activeBag && (!hasEnoughBeans || isBagDepleted) && (
-                          <div className="rounded-2xl bg-amber-50 border border-amber-300 p-3 space-y-2">
-                            <p className="text-xs font-bold text-amber-950">
-                              {activeBag.gramsLeft === 0
-                                ? `${activeBag.name} is empty! What would you like to do with this pouch?`
-                                : `Only ${activeBag.gramsLeft}g left in ${activeBag.name} (need ${config.weight}g).`}
-                            </p>
-                            <div className="flex flex-wrap gap-2">
-                              <button
-                                type="button"
-                                onClick={() => retireActiveBag('hof')}
-                                className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition"
-                              >
-                                ★ Store in Hall of Fame
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => retireActiveBag('bin')}
-                                className="px-3 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs font-bold transition"
-                              >
-                                Bin Bag
-                              </button>
-                            </div>
+          {drawer === 'worktop' && (
+            <AnimatePresence mode="wait">
+              {phase === 'summary' && activeBag ? (
+                <motion.div key="summary" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="bg-stone-900/85 border border-stone-700 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs uppercase tracking-wider text-amber-300">Tasting Notes • {activeBag.gramsLeft}g left in bag</p>
+                    <h2 className="font-serif text-2xl font-bold capitalize">{config.roast} {activeBag.name}</h2>
+                    <p className="text-xs text-stone-300 mt-1">Yield {result.extractionYield}% • Index {result.extraction}/100 • {result.verdict}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {currentBrew && (
+                      <button type="button" onClick={() => setHistory((prev) => prev.map((h) => (h.id === currentBrew.id ? { ...h, favourite: !h.favourite } : h)))} className="px-3 py-2 rounded-xl bg-stone-800 border border-amber-400/50 text-xs font-bold text-amber-200">
+                        {currentBrew.favourite ? 'Saved' : 'Save'}
+                      </button>
+                    )}
+                    {activeBag.gramsLeft < 14 ? (
+                      <>
+                        <button type="button" onClick={() => retireActiveBag('hof')} className="px-4 py-2 rounded-xl bg-amber-500 text-stone-950 text-xs font-bold">Hall of Fame</button>
+                        <button type="button" onClick={() => retireActiveBag('bin')} className="px-4 py-2 rounded-xl bg-stone-700 text-white text-xs font-bold">Bin Bag</button>
+                      </>
+                    ) : (
+                      <button type="button" onClick={() => setPhase('configure')} className="px-4 py-2 rounded-xl bg-white text-stone-950 text-xs font-bold">Brew Another Cup</button>
+                    )}
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div key="counter" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
+                  <div className="flex flex-nowrap items-end justify-center gap-2.5 sm:gap-3 overflow-x-auto pb-0.5">
+                    {/* 1. Beans */}
+                    {activeBag && (
+                      <div className="shrink-0 flex flex-col items-center pb-1">
+                        <CounterBag bag={activeBag} active />
+                        {activeBag.gramsLeft < config.weight && (
+                          <div className="flex gap-1 mt-1.5">
+                            <button type="button" onClick={() => retireActiveBag('hof')} className="px-2 py-0.5 rounded bg-amber-500 text-stone-950 text-[10px] font-bold">HOF</button>
+                            <button type="button" onClick={() => retireActiveBag('bin')} className="px-2 py-0.5 rounded bg-stone-700 text-white text-[10px] font-bold">Bin</button>
                           </div>
                         )}
                       </div>
+                    )}
+
+                    {/* 2. Grind */}
+                    <div className="shrink-0">
+                      <EspressoHeroMachine
+                        grind={config.grind}
+                        isBrewing={phase === 'brew'}
+                        activeStage={brewStage}
+                        isSelected={config.method === 'espresso'}
+                        onCycleGrind={cycleGrind}
+                        onSelect={() => setConfig((prev) => ({ ...prev, method: 'espresso' }))}
+                      />
                     </div>
 
-                    {/* COUNTER STATIONS 2, 3 & 4: GRINDER, DIGITAL SCALE & GOOSENECK KETTLE */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                      {/* Station 2: Burr Grinder */}
-                      <div className="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 flex flex-col justify-between">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                            2. Grinder
-                          </span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-200">
-                            {activeGrind.bestFor}
-                          </span>
-                        </div>
-
-                        <div className="my-1.5 py-2 px-3 rounded-xl bg-white border border-stone-200 flex items-center justify-between">
-                          <div className="flex items-center gap-1">
-                            {[0, 1, 2, 3].map((dot) => (
-                              <span
-                                key={dot}
-                                className={`${activeGrind.dotSize} rounded-full bg-amber-700 inline-block`}
-                              />
-                            ))}
-                          </div>
-                          <span className="text-[11px] text-stone-800 font-semibold">
-                            {activeGrind.label.split(' (')[1]?.replace(')', '') || activeGrind.short}
-                          </span>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-1.5 mt-2">
-                          {GRINDS.map((g) => (
-                            <button
-                              key={g.value}
-                              type="button"
-                              onClick={() => setConfig({ ...config, grind: g.value })}
-                              className={`py-1.5 px-1.5 rounded-lg text-[11px] font-semibold border transition ${
-                                config.grind === g.value
-                                  ? 'bg-amber-100 border-amber-500 text-amber-950'
-                                  : 'bg-white border-stone-200 text-stone-600 hover:text-stone-900'
-                              }`}
-                            >
-                              {g.short}
-                            </button>
-                          ))}
-                        </div>
+                    {/* 3. Scale + Coffee Scoop */}
+                    <div className="shrink-0 flex flex-col items-center pb-1">
+                      <CoffeeScoopGraphic weight={config.weight} />
+                      <div className="flex items-center gap-1 bg-stone-900 border border-stone-700 rounded-lg px-1.5 py-1 shadow mt-0.5">
+                        <button type="button" aria-label="Decrease dose weight" disabled={config.weight <= 14} onClick={() => stepWeight(-1)} className="w-6 h-6 rounded bg-stone-800 text-amber-300 font-mono text-xs font-bold disabled:opacity-40">-</button>
+                        <span className="font-mono text-xs font-bold text-emerald-300 tabular-nums px-0.5">{config.weight}g</span>
+                        <button type="button" aria-label="Increase dose weight" disabled={config.weight >= 22} onClick={() => stepWeight(1)} className="w-6 h-6 rounded bg-stone-800 text-amber-300 font-mono text-xs font-bold disabled:opacity-40">+</button>
                       </div>
-
-                      {/* Station 3: Digital Barista Scale */}
-                      <div className="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 flex flex-col justify-between">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                            3. Scale
-                          </span>
-                          <span className="text-[10px] font-medium text-stone-500">{activeMethod.ratio}</span>
-                        </div>
-
-                        <div className="flex flex-col items-center my-1">
-                          <div className="w-16 h-9 rounded-b-xl border-2 border-t-0 border-stone-400 bg-white relative overflow-hidden flex items-end justify-center">
-                            <div
-                              className="w-full bg-amber-700/85 transition-all duration-200"
-                              style={{ height: `${((config.weight - 12) / 12) * 100}%` }}
-                            />
-                          </div>
-                          <div className="w-24 h-1.5 rounded-t bg-stone-400 mt-0.5" />
-                          <div className="w-28 bg-stone-900 border border-stone-700 rounded-lg px-2.5 py-1 mt-1 flex items-center justify-between">
-                            <span className="text-[9px] uppercase text-emerald-400 font-bold">Tare</span>
-                            <span className="font-mono text-sm font-bold text-emerald-300">
-                              {config.weight}.0g
-                            </span>
-                          </div>
-                        </div>
-
-                        <input
-                          type="range"
-                          aria-label="Dose Weight"
-                          min="14"
-                          max="22"
-                          value={config.weight}
-                          onChange={(e) => setConfig({ ...config, weight: Number(e.target.value) })}
-                          className="w-full accent-amber-600 mt-2"
-                        />
-                      </div>
-
-                      {/* Station 4: Variable-Temp Gooseneck Kettle */}
-                      <div className="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 flex flex-col justify-between">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold uppercase tracking-wider text-stone-600">
-                            4. Kettle
-                          </span>
-                          <span className="text-[10px] font-medium text-rose-600">85–96°C</span>
-                        </div>
-
-                        <div className="my-1 rounded-xl bg-white border border-stone-200 p-2.5">
-                          <div className="flex items-baseline justify-between">
-                            <span className="text-[10px] uppercase tracking-wider text-stone-500 font-semibold">Target</span>
-                            <span className="font-mono text-lg font-bold text-rose-600">
-                              {config.waterTemp}°C
-                            </span>
-                          </div>
-                          <div className="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden mt-1.5">
-                            <div
-                              className="h-full bg-gradient-to-r from-sky-500 via-amber-500 to-rose-600 transition-all duration-200"
-                              style={{ width: `${tempPercent}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-1 mt-1.5">
-                          {TEMP_PRESETS.map((p) => (
-                            <button
-                              key={p.temp}
-                              type="button"
-                              onClick={() => setConfig({ ...config, waterTemp: p.temp })}
-                              className={`py-1 rounded text-[10px] font-semibold border transition ${
-                                config.waterTemp === p.temp
-                                  ? 'bg-rose-100 border-rose-500 text-rose-900'
-                                  : 'bg-white border-stone-200 text-stone-600 hover:text-stone-900'
-                              }`}
-                            >
-                              {p.temp}°
-                            </button>
-                          ))}
-                        </div>
-
-                        <input
-                          type="range"
-                          aria-label="Water Temperature"
-                          min="85"
-                          max="96"
-                          value={config.waterTemp}
-                          onChange={(e) => setConfig({ ...config, waterTemp: Number(e.target.value) })}
-                          className="w-full accent-rose-600 mt-2"
-                        />
-                      </div>
+                      <span className="text-[9px] text-stone-400 mt-0.5">Scale</span>
                     </div>
 
-                    {/* Brew Trigger Bar */}
-                    <button
-                      type="button"
-                      disabled={!hasEnoughBeans}
-                      onClick={startBrewing}
-                      className={`w-full py-3.5 font-bold rounded-2xl transition ${
-                        hasEnoughBeans
-                          ? 'bg-amber-500 hover:bg-amber-400 text-stone-950 shadow-md shadow-amber-500/20'
-                          : 'bg-stone-200 text-stone-400 cursor-not-allowed'
-                      }`}
-                    >
-                      Start Brewing →
-                    </button>
-                  </motion.div>
-                )}
-
-                {/* PHASE 2: CUSTOM BREW VESSEL SVGS ON COUNTER */}
-                {phase === 'brew' && (
-                  <motion.div
-                    key="brew"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="text-center py-6 space-y-5"
-                  >
-                    <p className="text-amber-800 font-bold tracking-wide uppercase text-sm">
-                      {stageLabels[brewStage]}
-                    </p>
-
-                    {/* 1. V60 POUR-OVER SVG */}
-                    {config.method === 'v60' && (
-                      <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
-                        {brewStage >= 1 && (
-                          <motion.rect
-                            x="68"
-                            y="0"
-                            width="4"
-                            rx="2"
-                            fill={brewStage === 1 ? '#38bdf8' : result.liquidColor}
-                            initial={{ height: 0 }}
-                            animate={{ height: 135 }}
-                            transition={{ duration: 0.4 }}
-                          />
-                        )}
-                        <polygon
-                          points="42,24 98,24 80,56 60,56"
-                          fill="#f5f5f4"
-                          stroke="#57534e"
-                          strokeWidth="2.5"
+                    {/* 4. Brew Method */}
+                    <div className="shrink-0 flex items-end gap-1.5 pb-1">
+                      <button
+                        type="button"
+                        aria-label="Select V60 pour-over"
+                        onClick={() => setConfig((prev) => ({ ...prev, method: 'v60' }))}
+                        className={`flex flex-col items-center px-1.5 py-1 rounded-lg border transition ${config.method === 'v60' ? 'border-amber-300 bg-stone-800/90' : 'border-transparent hover:border-stone-700'}`}
+                      >
+                        <V60Graphic
+                          isSelected={config.method === 'v60'}
+                          isBrewing={phase === 'brew'}
+                          activeStage={brewStage}
+                          liquidColor={result.liquidColor}
                         />
-                        <motion.rect
-                          x="38"
-                          width="64"
-                          rx="6"
-                          fill={result.liquidColor}
-                          initial={{ y: 140, height: 0 }}
-                          animate={{
-                            y: brewStage === 2 ? 82 : 130,
-                            height: brewStage === 2 ? 58 : 10
-                          }}
-                          transition={{ duration: 2, ease: 'easeInOut' }}
-                        />
-                        <rect
-                          x="36"
-                          y="62"
-                          width="68"
-                          height="80"
-                          rx="10"
-                          fill="none"
-                          stroke="#57534e"
-                          strokeWidth="3"
-                        />
-                        <rect x="20" y="144" width="100" height="6" rx="3" fill="#92400e" />
-                      </svg>
-                    )}
+                        <span className="text-[9px] font-semibold text-stone-300">V60</span>
+                      </button>
 
-                    {/* 2. ESPRESSO PORTAFILTER & DEMITASSE CUP SVG */}
-                    {config.method === 'espresso' && (
-                      <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
-                        <rect x="34" y="12" width="72" height="18" rx="4" fill="#d6d3d1" stroke="#57534e" strokeWidth="2" />
-                        <rect x="46" y="30" width="48" height="14" rx="4" fill="#57534e" stroke="#292524" strokeWidth="2" />
-                        <rect x="94" y="34" width="38" height="6" rx="3" fill="#92400e" />
-                        <line x1="60" y1="44" x2="58" y2="52" stroke="#57534e" strokeWidth="2.5" />
-                        <line x1="80" y1="44" x2="82" y2="52" stroke="#57534e" strokeWidth="2.5" />
-
-                        {brewStage >= 1 && (
-                          <>
-                            <motion.rect
-                              x="57"
-                              y="52"
-                              width="2.5"
-                              fill="#b45309"
-                              initial={{ height: 0 }}
-                              animate={{ height: 74 }}
-                              transition={{ duration: 0.4 }}
-                            />
-                            <motion.rect
-                              x="80.5"
-                              y="52"
-                              width="2.5"
-                              fill="#b45309"
-                              initial={{ height: 0 }}
-                              animate={{ height: 74 }}
-                              transition={{ duration: 0.4 }}
-                            />
-                          </>
-                        )}
-
-                        <motion.rect
-                          x="47"
-                          width="46"
-                          rx="6"
-                          fill={result.liquidColor}
-                          initial={{ y: 128, height: 0 }}
-                          animate={{
-                            y: brewStage === 2 ? 96 : 120,
-                            height: brewStage === 2 ? 32 : 8
-                          }}
-                          transition={{ duration: 2, ease: 'easeInOut' }}
-                        />
-                        {brewStage === 2 && (
-                          <motion.rect
-                            x="47"
-                            y="93"
-                            width="46"
-                            height="5"
-                            rx="2"
-                            fill="#f59e0b"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.6 }}
-                          />
-                        )}
-
-                        <path
-                          d="M 45 84 L 95 84 L 91 124 Q 90 130 82 130 L 58 130 Q 50 130 49 124 Z"
-                          fill="none"
-                          stroke="#44403c"
-                          strokeWidth="3"
-                        />
-                        <path
-                          d="M 94 92 Q 108 92 108 104 Q 108 116 92 116"
-                          fill="none"
-                          stroke="#44403c"
-                          strokeWidth="3"
-                        />
-                        <rect x="24" y="134" width="92" height="8" rx="3" fill="#78716c" />
-                      </svg>
-                    )}
-
-                    {/* 3. FRENCH PRESS IMMERSION & PLUNGER SVG */}
-                    {config.method === 'french-press' && (
-                      <svg viewBox="0 0 140 160" className="w-44 h-48 mx-auto">
-                        <motion.rect
-                          x="42"
-                          width="56"
-                          rx="4"
-                          fill={result.liquidColor}
-                          initial={{ y: 138, height: 0 }}
-                          animate={{
-                            y: brewStage >= 1 ? 58 : 124,
-                            height: brewStage >= 1 ? 80 : 14
-                          }}
-                          transition={{ duration: 1.4, ease: 'easeInOut' }}
-                        />
-
-                        <motion.g
-                          initial={{ y: 0 }}
-                          animate={{ y: brewStage === 2 ? 64 : 0 }}
-                          transition={{ duration: 1.8, ease: 'easeInOut' }}
-                        >
-                          <circle cx="70" cy="14" r="6" fill="#d97706" />
-                          <line x1="70" y1="20" x2="70" y2="54" stroke="#57534e" strokeWidth="3" />
-                          <rect x="44" y="54" width="52" height="5" rx="2" fill="#78716c" />
-                        </motion.g>
-
-                        <rect x="38" y="34" width="64" height="7" rx="3" fill="#78716c" />
-                        <rect
-                          x="40"
-                          y="41"
-                          width="60"
-                          height="99"
-                          rx="8"
-                          fill="none"
-                          stroke="#57534e"
-                          strokeWidth="3"
-                        />
-                        <path
-                          d="M 100 56 L 114 56 Q 118 56 118 62 L 118 118 Q 118 124 114 124 L 100 124"
-                          fill="none"
-                          stroke="#57534e"
-                          strokeWidth="3"
-                        />
-                        <rect x="26" y="142" width="88" height="6" rx="3" fill="#92400e" />
-                      </svg>
-                    )}
-                  </motion.div>
-                )}
-
-                {/* PHASE 3: BARISTA TASTING TICKET ON COUNTER */}
-                {phase === 'summary' && activeBag && (
-                  <motion.div
-                    key="summary"
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="space-y-4"
-                  >
-                    <div className="border-b border-stone-200 pb-3 flex items-start justify-between gap-2">
-                      <div>
-                        <span className="text-xs font-semibold uppercase tracking-wider text-amber-700">
-                          Tasting Notes • {activeMethod.name} • {config.waterTemp}°C • {activeBag.gramsLeft}g left in bag
-                        </span>
-                        <h2 className="text-xl font-bold text-stone-900 capitalize">
-                          {config.roast} Roast {activeBag.name}
-                        </h2>
-                        <p className="text-sm text-stone-600 mt-1">
-                          {activeBag.notes.join(' • ')}
-                        </p>
+                      <div className="flex flex-col items-center gap-1">
+                        <div className="w-14 h-16 rounded-t-2xl rounded-b-md bg-gradient-to-b from-stone-300 to-stone-500 border border-stone-600 relative shadow-md flex items-end justify-center pb-1">
+                          <span className="text-[8px] font-mono text-stone-900 font-bold">{config.waterTemp}°C</span>
+                          <div className="absolute -left-3.5 top-6 w-4 h-2 rounded-l-full border-t-[3px] border-stone-300 -rotate-12" />
+                        </div>
+                        <div className="w-20 h-2 rounded-xs bg-[#6b442a] shadow" />
                       </div>
 
-                      {currentBrew && (
-                        <button
-                          type="button"
-                          onClick={() => toggleFavourite(currentBrew.id)}
-                          className={`px-3 py-1.5 rounded-lg text-sm font-semibold border transition shrink-0 ${
-                            currentBrew.favourite
-                              ? 'bg-amber-100 border-amber-500 text-amber-800'
-                              : 'bg-stone-100 border-stone-300 text-stone-700 hover:border-amber-500'
-                          }`}
-                        >
-                          {currentBrew.favourite ? '★ Saved' : '☆ Save'}
+                      <button
+                        type="button"
+                        aria-label="Select French press"
+                        onClick={() => setConfig((prev) => ({ ...prev, method: 'french-press' }))}
+                        className={`flex flex-col items-center px-1.5 py-1 rounded-lg border transition ${config.method === 'french-press' ? 'border-amber-300 bg-stone-800/90' : 'border-transparent hover:border-stone-700'}`}
+                      >
+                        <FrenchPressGraphic
+                          isSelected={config.method === 'french-press'}
+                          isBrewing={phase === 'brew'}
+                          activeStage={brewStage}
+                          liquidColor={result.liquidColor}
+                        />
+                        <span className="text-[9px] font-semibold text-stone-300">Press</span>
+                      </button>
+                    </div>
+
+                    {/* 5. Plain White Mug */}
+                    <WhiteMugGraphic
+                      isBrewing={phase === 'brew'}
+                      activeStage={brewStage}
+                      liquidColor={result.liquidColor}
+                    />
+                  </div>
+
+                                    {/* Bottom bar: roast & brew trigger */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-800">
+                    <div className="flex items-center gap-2 text-xs text-stone-300">
+                      <span>{phase === 'brew' ? activeMethod.stages(config.weight, config.grind, config.waterTemp)[brewStage] : `${activeMethod.name} • ${config.grind}`}</span>
+                      {['light', 'medium', 'dark'].map((r) => (
+                        <button key={r} type="button" onClick={() => setConfig((prev) => ({ ...prev, roast: r }))} className={`px-2.5 py-1 rounded-full capitalize ${config.roast === r ? 'bg-amber-400 text-stone-950 font-bold' : 'bg-stone-800 text-stone-300'}`}>
+                          {r}
                         </button>
-                      )}
-                    </div>
-
-                    {/* Dual Extraction Metrics Readout */}
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-600">
-                            Extraction Yield
-                          </span>
-                          <span className="text-[10px] text-emerald-700 font-semibold">18–22% Ideal</span>
-                        </div>
-                        <p className="font-mono text-2xl font-bold text-emerald-800 mt-1">
-                          {result.extractionYield}%
-                        </p>
-                      </div>
-
-                      <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-600">
-                            Balance Index
-                          </span>
-                          <span className="text-[10px] text-amber-800 font-semibold">50 Sweet Spot</span>
-                        </div>
-                        <p className="font-mono text-2xl font-bold text-amber-900 mt-1">
-                          {result.extraction}
-                          <span className="text-sm text-stone-500">/100</span>
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Flavor Profile Bars */}
-                    <div className="space-y-2.5">
-                      {Object.entries(result.stats).map(([label, val]) => (
-                        <div key={label} className="text-sm">
-                          <div className="flex justify-between capitalize mb-1">
-                            <span className="text-stone-700 font-medium">{label}</span>
-                            <span className="font-mono text-stone-500">{val}/10</span>
-                          </div>
-                          <div className="h-2 bg-stone-200 rounded-full overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              animate={{ width: `${val * 10}%` }}
-                              className="h-full bg-amber-500 rounded-full"
-                            />
-                          </div>
-                        </div>
                       ))}
                     </div>
+                    <button
+                      type="button"
+                      disabled={!hasEnoughBeans || phase === 'brew'}
+                      onClick={() => { setBrewStage(0); setPhase('brew'); }}
+                      className="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 text-stone-950 font-bold text-sm"
+                    >
+                      {phase === 'brew' ? 'Brewing...' : 'Start Brewing'}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          )}
+        </div>
+      </main>
 
-                    <div className="bg-amber-50/80 p-3.5 rounded-2xl text-sm border border-amber-200">
-                      <p className="font-bold text-amber-900">{result.verdict}</p>
-                      <p className="text-stone-700 mt-1">{result.tip}</p>
-                    </div>
-
-                    {/* Empty Bag Prompt on Tasting Ticket OR Brew Another Cup */}
-                    {activeBag.gramsLeft < 14 ? (
-                      <div className="rounded-2xl bg-amber-100/80 border border-amber-300 p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <p className="text-xs font-bold text-amber-950">
-                          You finished this bag ({activeBag.gramsLeft}g left)! Enshrine it in the Hall of Fame or bin it?
-                        </p>
-                        <div className="flex gap-2 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => retireActiveBag('hof')}
-                            className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition"
-                          >
-                            ★ Hall of Fame
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => retireActiveBag('bin')}
-                            className="px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold transition"
-                          >
-                            Bin Bag
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setPhase('configure')}
-                        className="w-full py-3 bg-stone-900 hover:bg-stone-800 text-white rounded-2xl font-semibold transition"
-                      >
-                        Brew Another Cup
-                      </button>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-        )}
-      </div>
+      {/* CURVED FLUTED CHARCOAL CABINETRY WITH LIGHT OAK PULLS */}
+      <footer className="relative bg-[#3a3d3b] border-t border-stone-600 rounded-b-sm px-6 sm:px-14 pt-7 pb-9 overflow-hidden shadow-[0_24px_36px_rgba(28,25,23,0.35)]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 opacity-65"
+          style={{
+            backgroundImage: 'repeating-linear-gradient(to right, rgba(20,22,20,0.55) 0px, rgba(20,22,20,0.55) 4px, rgba(92,96,93,0.45) 4px, rgba(92,96,93,0.45) 10px)'
+          }}
+        />
+        <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-6">
+          <div className="w-28 h-3.5 rounded-xs bg-[#d8be9a] shadow-md border border-[#b89a72]" />
+          <div className="w-28 h-3.5 rounded-xs bg-[#d8be9a] shadow-md border border-[#b89a72]" />
+        </div>
+      </footer>
     </div>
+
+    {/* Baseboard trim along the room floor */}
+    <div className="w-full max-w-5xl mx-auto h-3 bg-[#f7f5f0] border-t border-stone-300/80 rounded-t-xs mt-2 opacity-80" />
+  </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
